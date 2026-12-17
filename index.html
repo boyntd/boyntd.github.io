@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yan Wang</title>
+<meta name="description" content="Yan Wang, M.S. student in Electrical and Computer Engineering at Brown University. Vision, language and multi-agent systems.">
+<meta name="author" content="Yan Wang">
+<meta name="theme-color" content="#ffffff">
+<!-- 把下面所有 realwooha 换成你的 GitHub 用户名 -->
+<link rel="canonical" href="https://realwooha.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- share card (WeChat, Slack, LinkedIn, X) -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Yan Wang">
+<meta property="og:description" content="M.S. student in Electrical and Computer Engineering at Brown University. Vision, language and multi-agent systems.">
+<meta property="og:url" content="https://realwooha.github.io/">
+<meta property="og:image" content="https://realwooha.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yan Wang">
+<meta name="twitter:description" content="Vision, language and multi-agent systems. M.S. student at Brown University.">
+<meta name="twitter:image" content="https://realwooha.github.io/og.png">
+<!-- structured data for search engines -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "#yan-wang",
+      "name": "Yan Wang",
+      "url": "https://realwooha.github.io/",
+      "email": "mailto:ryan778170@gmail.com",
+      "jobTitle": "M.S. student, Electrical and Computer Engineering",
+      "image": "https://realwooha.github.io/avatar.jpg",
+      "affiliation": {"@type": "CollegeOrUniversity", "name": "Brown University", "url": "https://www.brown.edu"},
+      "alumniOf": [
+        {"@type": "CollegeOrUniversity", "name": "Brown University"},
+        {"@type": "CollegeOrUniversity", "name": "Xi'an Jiaotong-Liverpool University"}
+      ],
+      "knowsAbout": ["Computer vision", "Large language models", "Multi-agent systems", "Retrieval-augmented generation", "Graph neural networks"],
+      "sameAs": ["https://www.linkedin.com/in/yan-wang-aab843407", "https://github.com/realwooha"]
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "headline": "RAM-SD: Retrieval-Augmented Multi-agent framework for Sarcasm Detection",
+      "author": [{"@type": "Person", "name": "Ziyang Zhou"}, {"@type": "Person", "name": "Ziqi Liu"}, {"@id": "#yan-wang"}, {"@type": "Person", "name": "Yiming Lin"}, {"@type": "Person", "name": "Yangbin Chen"}],
+      "datePublished": "2026-07",
+      "isPartOf": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "url": "https://aclanthology.org/2026.acl-long.64/",
+      "sameAs": "https://arxiv.org/abs/2601.17002"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "headline": "SAGE: A Theory-Informed LLM-Based Multi-Agent Recommendation System for Grounded AI Solutions Across Domains",
+      "author": [{"@id": "#yan-wang"}],
+      "datePublished": "2026",
+      "isPartOf": "AAAI 2026 LaMAS Workshop"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "headline": "PRISM: Interpretable Natural Language-Driven Traffic Analysis Through Semantic-Spatiotemporal Reasoning",
+      "author": [{"@id": "#yan-wang"}],
+      "datePublished": "2026",
+      "isPartOf": "AAAI 2026 AI4UP Workshop"
+    }
+  ]
+}
+</script>
+<!-- Visitor stats (GoatCounter, no cookies). Sign up at goatcounter.com, then replace YOURCODE and remove the comment marks. -->
+<!-- <script data-goatcounter="https://YOURCODE.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,800;62..125,900&family=Noto+Sans+SC:wght@400;500;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast" role="status" aria-live="polite" class="bg-ink text-paper px-5 py-3 text-sm font-extrabold"></div>
+
+<!-- sticky bar -->
+<div id="bar" class="fixed inset-x-0 top-0 z-40 bg-paper border-b-4 border-ink">
+  <div class="px-5 md:px-10 lg:px-14 h-14 grid grid-cols-12 gap-x-4 md:gap-x-6 items-center text-sm font-medium">
+    <a href="#top" class="col-span-3 font-extrabold whitespace-nowrap">Yan Wang</a>
+    <span id="now" class="col-span-3 md:col-span-6 text-red truncate" aria-live="polite"></span>
+    <div class="col-span-6 md:col-span-3 flex justify-end gap-4 whitespace-nowrap">
+      <a class="ul hidden sm:inline" href="cv.pdf" target="_blank" rel="noopener" data-zh="简历">CV</a>
+      <button class="js-copy ul" data-zh="复制邮箱">Copy email</button>
+      <button class="js-invert ul" aria-pressed="false"></button>
+      <button class="js-lang ul font-extrabold" aria-label="Switch language">中</button>
+    </div>
+  </div>
+</div>
+
+<div class="px-5 md:px-10 lg:px-14" id="top">
+
+  <!-- hero -->
+  <header id="hero" class="row relative min-h-[100svh] content-between py-8 overflow-hidden">
+    <!-- robot arm: spans the hero, base slides along the rule; drawn by script -->
+    <svg id="arm" class="pointer-events-none absolute left-0 top-0 w-full z-[5]" aria-hidden="true"></svg>
+    <div class="order-2 col-span-12 h-[24vh] md:h-0" aria-hidden="true"></div>
+    <div id="hero-top" class="order-0 col-span-12 relative z-10 flex justify-between gap-4 text-sm font-medium">
+      <span data-zh="美国 罗德岛州 普罗维登斯">Providence, RI</span>
+      <span class="flex gap-4 whitespace-nowrap">
+        <button class="js-copy ul hidden sm:inline">ryan778170@gmail.com</button>
+        <button class="js-invert ul" aria-pressed="false"></button>
+        <button class="js-lang ul font-extrabold" aria-label="Switch language">中</button>
+      </span>
+    </div>
+
+    <div class="order-1 col-span-12 relative z-10 select-none">
+      <h1 class="hero-name font-black uppercase leading-[0.8] tracking-tight text-[clamp(4.5rem,31vw,17rem)] md:text-[clamp(4.5rem,18vw,17rem)]" aria-label="Yan Wang">
+        <span class="line block whitespace-nowrap" aria-hidden="true">YAN</span>
+        <span class="line block whitespace-nowrap" aria-hidden="true">WANG</span>
+      </h1>
+      <p id="hero-hint" class="mt-8 text-sm text-mute hidden md:block md:max-w-[46%]" aria-hidden="true" data-zh="移动鼠标，字母会伸缩；点一个字母，机械臂会把它搬走，再点一下放回原位。按 ? 查看快捷键。">Move your cursor to stretch the letters. Click a letter and the arm will move it; click it again to put it back. Press ? for shortcuts.</p>
+    </div>
+
+    <div id="hero-bio" class="order-3 col-span-12 row relative z-10 bg-paper border-t-4 border-ink pt-5">
+      <img src="avatar.jpg" srcset="avatar.jpg 1x, avatar@2x.jpg 2x" width="480" height="480" alt="Portrait of Yan Wang"
+           class="avatar col-span-4 sm:col-span-3 md:col-span-2 w-full aspect-square object-cover border-4 border-ink mb-5 md:mb-0">
+      <p class="col-span-12 md:col-span-4 text-xl md:text-2xl font-medium leading-snug" data-zh="研究视觉、语言与多智能体系统。布朗大学硕士在读。">Vision, language and multi-agent systems. Master's student at Brown University.</p>
+      <div class="col-span-6 md:col-span-2 md:col-start-8 mt-6 md:mt-0 text-sm leading-relaxed">
+        <a class="ul" href="mailto:ryan778170@gmail.com" data-zh="邮箱">Email</a><br>
+        <a class="ul" href="https://www.linkedin.com/in/yan-wang-aab843407" target="_blank" rel="noopener">LinkedIn</a><br>
+        <!-- 把 realwooha 换成你的用户名 -->
+        <a class="ul" href="https://github.com/realwooha" target="_blank" rel="noopener">GitHub</a><br>
+        <a class="ul" href="cv.pdf" target="_blank" rel="noopener" data-zh="简历 (PDF)">CV (PDF)</a>
+        <!-- 学术主页：把链接填进 href，对应的条目就会自动显示；留空则不显示 -->
+        <span class="js-optional"><br><a class="ul" href="" target="_blank" rel="noopener">Google Scholar</a></span>
+        <span class="js-optional"><br><a class="ul" href="" target="_blank" rel="noopener">ORCID</a></span>
+        <span class="js-optional"><br><a class="ul" href="" target="_blank" rel="noopener">Semantic Scholar</a></span>
+      </div>
+      <div class="col-span-6 md:col-span-3 mt-6 md:mt-0 text-sm leading-relaxed" data-zh="布朗大学 电子与计算机工程硕士，2028<br>西交利物浦大学 学士，一等学位，2026">
+        M.S. ECE, Brown, 2028<br>
+        B.S., XJTLU, First Class, 2026
+      </div>
+    </div>
+  </header>
+
+  <!-- news -->
+  <section id="news" data-name="News" data-name-zh="动态" class="sec">
+    <h2 class="sec-h" data-zh="动态">News</h2>
+    <ol class="col-span-12 md:col-span-9 text-[15px] border-t-2 border-ink">
+      <li class="row py-3 border-b border-ink"><span class="col-span-4 sm:col-span-2 font-extrabold tabular-nums">Sep 2026</span><span class="col-span-8 sm:col-span-10" data-zh="开始在布朗大学攻读电子与计算机工程硕士。">Started my M.S. in Electrical and Computer Engineering at Brown University.</span></li>
+      <li class="row py-3 border-b border-ink"><span class="col-span-4 sm:col-span-2 font-extrabold tabular-nums text-red">Jul 2026</span><span class="col-span-8 sm:col-span-10" data-zh="RAM-SD 发表于 ACL 2026（圣地亚哥），长文。">RAM-SD appeared at <b>ACL 2026</b> in San Diego as a long paper.</span></li>
+      <li class="row py-3 border-b border-ink"><span class="col-span-4 sm:col-span-2 font-extrabold tabular-nums">Jul 2026</span><span class="col-span-8 sm:col-span-10" data-zh="从西交利物浦大学毕业，获一等学位。">Graduated from Xi'an Jiaotong-Liverpool University with First Class honours.</span></li>
+      <li class="row py-3 border-b border-ink"><span class="col-span-4 sm:col-span-2 font-extrabold tabular-nums">Jan 2026</span><span class="col-span-8 sm:col-span-10" data-zh="SAGE 在 AAAI 2026 LaMAS 研讨会做口头报告；PRISM 发表于 AAAI 2026 AI4UP 研讨会。">SAGE presented as an oral at the AAAI 2026 LaMAS Workshop; PRISM at the AI4UP Workshop.</span></li>
+      <li class="row py-3"><span class="col-span-4 sm:col-span-2 font-extrabold tabular-nums">Jan 2026</span><span class="col-span-8 sm:col-span-10" data-zh="RAM-SD 预印本发布在 arXiv。"><a class="ul" href="https://arxiv.org/abs/2601.17002" target="_blank" rel="noopener">RAM-SD preprint</a> posted on arXiv.</span></li>
+    </ol>
+  </section>
+
+  <!-- results -->
+  <section id="results" data-name="Results" data-name-zh="成果" class="sec">
+    <h2 class="sec-h" data-zh="成果">Results</h2>
+    <div class="col-span-12 md:col-span-9 grid gap-10 sm:grid-cols-3">
+      <a href="#p-ramsd" class="group block" data-open="p-ramsd">
+        <p class="font-black text-[clamp(2.75rem,5.6vw,4.5rem)] leading-none text-red tabular-nums" style="font-stretch:125%"><span class="count" data-to="77.74" data-dec="2">77.74</span></p>
+        <p class="mt-3 text-sm" data-zh="讽刺检测的 Macro-F1，比 GPT-4o + CoC 高 7.01 个点">Macro-F1 on sarcasm detection, 7.01 points above GPT-4o with CoC</p>
+        <p class="mt-2 text-sm font-medium group-hover:text-red">RAM-SD</p>
+      </a>
+      <a href="#p-situ" class="group block" data-open="p-situ">
+        <p class="font-black text-[clamp(2.75rem,5.6vw,4.5rem)] leading-none tabular-nums" style="font-stretch:125%"><span class="count" data-to="57.0" data-dec="1">57.0</span></p>
+        <p class="mt-3 text-sm" data-zh="多标签 imSitu 上的 mAP（%），ClipSitu 为 53.8">mAP (%) on multi-label imSitu, against 53.8 for ClipSitu</p>
+        <p class="mt-2 text-sm font-medium group-hover:text-red">GE-VerbMLP</p>
+      </a>
+      <a href="#p-sage" class="group block" data-open="p-sage">
+        <p class="font-black text-[clamp(2.75rem,5.6vw,4.5rem)] leading-none tabular-nums" style="font-stretch:125%"><span class="count" data-to="0.81" data-dec="2">0.81</span></p>
+        <p class="mt-3 text-sm" data-zh="SAGE 在 150,000 个蒙特卡洛变体上的鲁棒性">Robustness of SAGE over 150,000 Monte Carlo variants</p>
+        <p class="mt-2 text-sm font-medium group-hover:text-red">SAGE</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- papers and projects -->
+  <section id="work" data-name="Papers and projects" data-name-zh="论文与项目" class="sec">
+    <h2 class="sec-h"><span data-zh="论文与项目">Papers and projects</span><span class="block mt-2 text-mute font-normal" data-zh="点开每一行查看详情。">Open a row for details.</span></h2>
+    <div class="col-span-12 md:col-span-9 border-b-2 border-ink">
+
+      <!-- RAM-SD -->
+      <div id="p-ramsd" class="item border-t-2 border-ink first:border-t-0" data-fig="ramsd">
+        <button class="acc w-full text-left row py-6" aria-expanded="false" aria-controls="b-ramsd">
+          <span class="col-span-12 sm:col-span-3 font-extrabold text-red">ACL 2026</span>
+          <span class="col-span-11 sm:col-span-8">
+            <span class="acc-title block text-xl font-extrabold leading-tight transition-colors">RAM-SD: Retrieval-Augmented Multi-agent Framework for Sarcasm Detection</span>
+            <span class="block mt-2 text-sm text-mute">Z. Zhou, Z. Liu, <b class="text-ink">Y. Wang</b>, Y. Lin, Y. Chen. <span data-zh="长文。">Long paper.</span></span>
+          </span>
+          <span class="col-span-1 flex justify-end" aria-hidden="true"><span class="plus grid place-items-center size-8 text-3xl font-medium leading-none">+</span></span>
+        </button>
+        <div class="acc-body" id="b-ramsd"><div>
+          <div class="row pb-8">
+            <div class="col-span-12 sm:col-span-8 sm:col-start-4 grid gap-6 sm:grid-cols-[1fr_auto]">
+              <p class="leading-relaxed" data-zh="四阶段框架：先检索讽刺与非讽刺的示例为输入提供依据，再由元规划器判断讽刺类型并选择推理方案，接着由多个专门的推理智能体从不同角度分析，最后由裁决模块汇总结论，并给出可读的推理过程。">A four-stage framework. Retrieval grounds the input in sarcastic and non-sarcastic exemplars; a meta-planner classifies the type of sarcasm and picks a reasoning plan; specialised agents analyse it from complementary views; a judge aggregates their verdicts into an interpretable reasoning trace.</p>
+              <div class="sm:text-right"><p class="font-black text-4xl text-red" style="font-stretch:125%">77.74</p><p class="text-xs text-mute" data-zh="平均 Macro-F1，4 个基准">avg. Macro-F1, 4 benchmarks</p></div>
+              <div class="fig sm:col-span-2" data-fig-slot></div>
+              <p class="sm:col-span-2 flex flex-wrap gap-2 text-xs font-medium"><span class="tag" data-zh="LLM 智能体">LLM agents</span><span class="tag" data-zh="检索增强">Retrieval</span><span class="tag">Sep – Oct 2025</span></p>
+              <div class="sm:col-span-2 flex flex-wrap gap-2">
+                <a class="act" href="https://aclanthology.org/2026.acl-long.64/" target="_blank" rel="noopener" data-zh="论文">Paper</a>
+                <a class="act" href="https://arxiv.org/abs/2601.17002" target="_blank" rel="noopener">arXiv</a>
+                <button class="act js-bib" data-bib="bib-ramsd" data-zh="复制 BibTeX">Copy BibTeX</button>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- SAGE -->
+      <div id="p-sage" class="item border-t-2 border-ink" data-fig="sage">
+        <button class="acc w-full text-left row py-6" aria-expanded="false" aria-controls="b-sage">
+          <span class="col-span-12 sm:col-span-3 font-extrabold">AAAI 2026<span class="block font-medium text-sm" data-zh="LaMAS 研讨会，口头报告">LaMAS Workshop, oral</span></span>
+          <span class="col-span-11 sm:col-span-8">
+            <span class="acc-title block text-xl font-extrabold leading-tight transition-colors">SAGE: A Theory-Informed LLM-Based Multi-Agent Recommendation System for Grounded AI Solutions Across Domains</span>
+            <span class="block mt-2 text-sm text-mute">J. Tong, G. Wang, <b class="text-ink">Y. Wang</b>, R. Liao, S. Wang, J. Moraros</span>
+          </span>
+          <span class="col-span-1 flex justify-end" aria-hidden="true"><span class="plus grid place-items-center size-8 text-3xl font-medium leading-none">+</span></span>
+        </button>
+        <div class="acc-body" id="b-sage"><div>
+          <div class="row pb-8">
+            <div class="col-span-12 sm:col-span-8 sm:col-start-4 grid gap-6 sm:grid-cols-[1fr_auto]">
+              <p class="leading-relaxed" data-zh="五个专门的智能体异步协作，推荐有领域理论支撑的 AI 方案。我分析了 1,123 个城市 AI 应用，把 46 个领域理论映射到 127 条计算原则，为智能体提供结构化知识。系统在 150 个场景、150,000 个蒙特卡洛变体上做了验证。">Five specialised agents coordinate asynchronously to recommend AI solutions backed by domain theory. I analysed 1,123 urban AI applications and mapped 46 domain theories to 127 computational principles, giving the agents structured knowledge to reason from. Validated across 150 scenarios and 150,000 Monte Carlo variants.</p>
+              <div class="sm:text-right"><p class="font-black text-4xl" style="font-stretch:125%">0.81</p><p class="text-xs text-mute" data-zh="鲁棒性，± 0.12">robustness, ± 0.12</p></div>
+              <div class="fig sm:col-span-2" data-fig-slot></div>
+              <p class="sm:col-span-2 flex flex-wrap gap-2 text-xs font-medium"><span class="tag" data-zh="多智能体系统">Multi-agent systems</span><span class="tag" data-zh="知识结构化">Knowledge structuring</span><span class="tag">Jun – Jul 2025</span></p>
+              <div class="sm:col-span-2 flex flex-wrap gap-2">
+                <!-- 论文上线后取消注释并填入链接 -->
+                <!-- <a class="act" href="#" target="_blank" rel="noopener" data-zh="论文">Paper</a> -->
+                <button class="act js-bib" data-bib="bib-sage" data-zh="复制 BibTeX">Copy BibTeX</button>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- PRISM -->
+      <div id="p-prism" class="item border-t-2 border-ink" data-fig="prism">
+        <button class="acc w-full text-left row py-6" aria-expanded="false" aria-controls="b-prism">
+          <span class="col-span-12 sm:col-span-3 font-extrabold">AAAI 2026<span class="block font-medium text-sm" data-zh="AI4UP 研讨会">AI4UP Workshop</span></span>
+          <span class="col-span-11 sm:col-span-8">
+            <span class="acc-title block text-xl font-extrabold leading-tight transition-colors">PRISM: Interpretable Natural Language-Driven Traffic Analysis Through Semantic-Spatiotemporal Reasoning</span>
+            <span class="block mt-2 text-sm text-mute">J. Tong, S. Wang, G. Wang, <b class="text-ink">Y. Wang</b>, R. Liao, L. Guo, H. Choi, J. Moraros</span>
+          </span>
+          <span class="col-span-1 flex justify-end" aria-hidden="true"><span class="plus grid place-items-center size-8 text-3xl font-medium leading-none">+</span></span>
+        </button>
+        <div class="acc-body" id="b-prism"><div>
+          <div class="row pb-8">
+            <div class="col-span-12 sm:col-span-8 sm:col-start-4 grid gap-6">
+              <p class="leading-relaxed" data-zh="用自然语言提问交通问题，系统结合语义推理与时空推理给出回答，分析的每一步都可以查看。">Lets people ask questions about traffic in plain language and get answers that combine semantic and spatiotemporal reasoning, with each step of the analysis open to inspection.</p>
+              <div class="fig" data-fig-slot></div>
+              <p class="flex flex-wrap gap-2 text-xs font-medium"><span class="tag" data-zh="LLM 推理">LLM reasoning</span><span class="tag" data-zh="时空数据">Spatiotemporal data</span><span class="tag" data-zh="城市 AI">Urban AI</span></p>
+              <div class="flex flex-wrap gap-2">
+                <button class="act js-bib" data-bib="bib-prism" data-zh="复制 BibTeX">Copy BibTeX</button>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Situation recognition -->
+      <div id="p-situ" class="item border-t-2 border-ink" data-fig="situ">
+        <button class="acc w-full text-left row py-6" aria-expanded="false" aria-controls="b-situ">
+          <span class="col-span-12 sm:col-span-3 font-extrabold"><span data-zh="项目">Project</span><span class="block font-medium text-sm">Mar – Jun 2025</span></span>
+          <span class="col-span-11 sm:col-span-8">
+            <span class="acc-title block text-xl font-extrabold leading-tight transition-colors" data-zh="基于 GE-VerbMLP 的多标签图像情境识别">Multi-label Image Situation Recognition with GE-VerbMLP</span>
+            <span class="block mt-2 text-sm text-mute" data-zh="基准构建与模型共同开发">Benchmark construction and model co-development</span>
+          </span>
+          <span class="col-span-1 flex justify-end" aria-hidden="true"><span class="plus grid place-items-center size-8 text-3xl font-medium leading-none">+</span></span>
+        </button>
+        <div class="acc-body" id="b-situ"><div>
+          <div class="row pb-8">
+            <div class="col-span-12 sm:col-span-8 sm:col-start-4 grid gap-6 sm:grid-cols-[1fr_auto]">
+              <p class="leading-relaxed" data-zh="搭建了 VLM 到 LLM 的标注流程并人工校验，把 imSitu 扩展为多标签基准，涵盖 25,200 张图像、504 个动词类别。参与开发 GE-VerbMLP，结合基于图的标签建模与对抗训练，比 ClipSitu 高 3.2 个点。">Built a VLM-to-LLM annotation pipeline, verified by hand, that turns imSitu into a multi-label benchmark of 25,200 images and 504 verb categories. Co-developed GE-VerbMLP, which combines graph-based label modelling with adversarial training and beats ClipSitu by 3.2 points.</p>
+              <div class="sm:text-right"><p class="font-black text-4xl" style="font-stretch:125%">57.0%</p><p class="text-xs text-mute" data-zh="mAP，ClipSitu 为 53.8%">mAP, ClipSitu 53.8%</p></div>
+              <div class="fig sm:col-span-2" data-fig-slot></div>
+              <p class="sm:col-span-2 flex flex-wrap gap-2 text-xs font-medium"><span class="tag" data-zh="计算机视觉">Computer vision</span><span class="tag" data-zh="图神经网络">GNNs</span><span class="tag" data-zh="VLM 标注">VLM annotation</span></p>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- record -->
+  <section id="record" data-name="Record" data-name-zh="经历" class="sec">
+    <h2 class="sec-h" data-zh="经历">Record</h2>
+    <div class="col-span-12 md:col-span-9">
+      <div class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter">
+        <button class="chipbtn" data-f="all" aria-pressed="true" data-zh="全部">All</button>
+        <button class="chipbtn" data-f="research" aria-pressed="false" data-zh="研究">Research</button>
+        <button class="chipbtn" data-f="work" aria-pressed="false" data-zh="工作">Work</button>
+        <button class="chipbtn" data-f="edu" aria-pressed="false" data-zh="教育">Education</button>
+        <button class="chipbtn" data-f="award" aria-pressed="false" data-zh="奖项">Awards</button>
+      </div>
+      <div class="text-[15px] border-t-2 border-ink">
+        <div class="rec row py-3 border-b border-ink" data-t="edu"><span class="col-span-3 sm:col-span-2 font-extrabold">2026–</span><span class="col-span-9 sm:col-span-10" data-zh="布朗大学，电子与计算机工程硕士。课程：自监督学习与世界模型、图像理解。">Brown University, M.S. Electrical and Computer Engineering. Self-supervised learning and world models; image understanding.</span></div>
+        <div class="rec row py-3 border-b border-ink" data-t="research"><span class="col-span-3 sm:col-span-2 font-extrabold">2025</span><span class="col-span-9 sm:col-span-10" data-zh="RAM-SD，检索增强的讽刺检测，ACL 2026 录用。">RAM-SD, retrieval-augmented sarcasm detection. Accepted at ACL 2026.</span></div>
+        <div class="rec row py-3 border-b border-ink" data-t="work"><span class="col-span-3 sm:col-span-2 font-extrabold">2025</span><span class="col-span-9 sm:col-span-10" data-zh="科大讯飞，合同数据管理实习生。规范历史合同数据，设计功能与回归测试，协助优化 SQL 与索引，缩短页面加载时间。">iFLYTEK, contract data management intern. Standardised legacy contract data, wrote functional and regression tests, worked on SQL and index changes that cut page-load times.</span></div>
+        <div class="rec row py-3 border-b border-ink" data-t="research"><span class="col-span-3 sm:col-span-2 font-extrabold">2025</span><span class="col-span-9 sm:col-span-10" data-zh="SAGE，理论驱动的多智能体推荐系统，AAAI 2026 LaMAS 口头报告。">SAGE, theory-informed multi-agent recommendations. Oral at AAAI 2026 LaMAS.</span></div>
+        <div class="rec row py-3 border-b border-ink" data-t="research"><span class="col-span-3 sm:col-span-2 font-extrabold">2025</span><span class="col-span-9 sm:col-span-10" data-zh="多标签图像情境识别，GE-VerbMLP。">Multi-label image situation recognition, GE-VerbMLP.</span></div>
+        <div class="rec row py-3 border-b border-ink" data-t="work"><span class="col-span-3 sm:col-span-2 font-extrabold">2024</span><span class="col-span-9 sm:col-span-10" data-zh="江阴 Hz-Soft，Java 后端开发实习生。为用户中心与库存管理模块开发 Spring Boot 接口，搭建带分级角色权限的 MySQL 数据库。">Jiangyin Hz-Soft, Java backend intern. Spring Boot APIs for User Centre and Inventory Management; MySQL with hierarchical role-based permissions.</span></div>
+        <div class="rec row py-3 border-b border-ink" data-t="award"><span class="col-span-3 sm:col-span-2 font-extrabold">2024</span><span class="col-span-9 sm:col-span-10" data-zh="蓝桥杯软件和信息技术专业人才大赛，省二等奖。">Blue Bridge Cup Software and IT Competition, Provincial Second Prize.</span></div>
+        <div class="rec row py-3 border-b border-ink" data-t="edu"><span class="col-span-3 sm:col-span-2 font-extrabold">2022–26</span><span class="col-span-9 sm:col-span-10" data-zh="西交利物浦大学，信息与计算科学学士，一等学位。">Xi'an Jiaotong-Liverpool University, B.S. Information and Computing Science, First Class.</span></div>
+      </div>
+      <p class="mt-8 text-sm text-mute">Python, Java, SQL. PyTorch, Hugging Face, LangChain, scikit-learn, NumPy, pandas. Docker, Linux, Git, Spring Boot, Node.js, MySQL, OpenAI API.</p>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section id="contact" data-name="Contact" data-name-zh="联系" class="sec">
+    <h2 class="sec-h" data-zh="联系">Contact</h2>
+    <div class="col-span-12 md:col-span-9">
+      <button class="js-copy group text-left">
+        <span class="block font-black uppercase leading-[0.85] text-[clamp(2.2rem,7vw,6rem)] group-hover:text-red transition-colors" style="font-stretch:75%" data-zh="打个招呼">Say hello</span>
+        <span class="block mt-3 text-sm font-medium" data-zh="点击复制 ryan778170@gmail.com">Click to copy ryan778170@gmail.com</span>
+      </button>
+      <p class="mt-8 text-sm"><a class="act" href="cv.pdf" target="_blank" rel="noopener" data-zh="下载简历 (PDF)">Download CV (PDF)</a></p>
+    </div>
+  </section>
+
+  <footer class="row border-t-4 border-ink py-6 text-sm">
+    <span class="col-span-6">© <span id="yr">2026</span> Yan Wang</span>
+    <span class="col-span-6 text-right flex justify-end gap-5">
+      <button class="ul hidden md:inline js-help" data-zh="快捷键">Shortcuts</button>
+      <a class="ul" href="#top" data-zh="回到顶部">Back to top</a>
+    </span>
+  </footer>
+</div>
+
+<!-- shortcut help -->
+<dialog id="help" class="m-auto w-[min(92vw,460px)] bg-paper text-ink border-4 border-ink p-0">
+  <div class="p-6">
+    <div class="flex justify-between items-baseline">
+      <h2 class="text-2xl font-black" style="font-stretch:75%" data-zh="快捷键">Shortcuts</h2>
+      <button class="ul text-sm" data-close data-zh="关闭">Close</button>
+    </div>
+    <dl class="mt-5 grid grid-cols-[auto_1fr] gap-x-5 gap-y-3 items-center text-[15px]">
+      <dt><kbd>N</kbd></dt><dd data-zh="跳到动态">Jump to news</dd>
+      <dt><kbd>R</kbd></dt><dd data-zh="跳到成果">Jump to results</dd>
+      <dt><kbd>P</kbd></dt><dd data-zh="跳到论文与项目">Jump to papers and projects</dd>
+      <dt><kbd>C</kbd></dt><dd data-zh="跳到经历">Jump to record</dd>
+      <dt><kbd>T</kbd></dt><dd data-zh="回到顶部">Back to top</dd>
+      <dt><kbd>E</kbd></dt><dd data-zh="复制邮箱">Copy email</dd>
+      <dt><kbd>I</kbd></dt><dd data-zh="反色">Invert colours</dd>
+      <dt><kbd>L</kbd></dt><dd data-zh="切换中文 / 英文">Switch English / 中文</dd>
+      <dt><kbd>?</kbd></dt><dd data-zh="显示这个面板">Show this panel</dd>
+    </dl>
+  </div>
+</dialog>
+
+<!-- BibTeX sources. RAM-SD is from the ACL Anthology; SAGE and PRISM need full author names and proceedings details. -->
+<script type="text/plain" id="bib-ramsd">@inproceedings{zhou-etal-2026-ram,
+  title = "{RAM}-{SD}: Retrieval-Augmented Multi-agent framework for Sarcasm Detection",
+  author = "Zhou, Ziyang and Liu, Ziqi and Wang, Yan and Lin, Yiming and Chen, Yangbin",
+  booktitle = "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+  month = jul,
+  year = "2026",
+  address = "San Diego, California, United States",
+  publisher = "Association for Computational Linguistics",
+  url = "https://aclanthology.org/2026.acl-long.64/",
+  pages = "1434--1448"
+}</script>
+<!-- TODO: 补全作者全名 -->
+<script type="text/plain" id="bib-sage">@inproceedings{tong2026sage,
+  title = {{SAGE}: A Theory-Informed {LLM}-Based Multi-Agent Recommendation System for Grounded {AI} Solutions Across Domains},
+  author = {Tong, J. and Wang, G. and Wang, Yan and Liao, R. and Wang, S. and Moraros, J.},
+  booktitle = {AAAI 2026 Workshop on LLM-based Multi-Agent Systems (LaMAS)},
+  year = {2026}
+}</script>
+<!-- TODO: 补全作者全名 -->
+<script type="text/plain" id="bib-prism">@inproceedings{tong2026prism,
+  title = {{PRISM}: Interpretable Natural Language-Driven Traffic Analysis Through Semantic-Spatiotemporal Reasoning},
+  author = {Tong, J. and Wang, S. and Wang, G. and Wang, Yan and Liao, R. and Guo, L. and Choi, H. and Moraros, J.},
+  booktitle = {AAAI 2026 Workshop on AI for Urban Planning (AI4UP)},
+  year = {2026}
+}</script>
+
+<!-- Built-in schematics, used when images/<name>.png is missing -->
+<template id="fig-ramsd">
+  <svg viewBox="0 0 320 200" role="img" aria-label="RAM-SD pipeline schematic">
+    <rect class="s" x="12" y="80" width="64" height="40"/><text x="44" y="105" text-anchor="middle">Retrieve</text>
+    <path class="s" d="M76 100 H96"/>
+    <rect class="s" x="96" y="80" width="64" height="40"/><text x="128" y="105" text-anchor="middle">Plan</text>
+    <path class="s" d="M160 100 H172 M172 42 V158 M172 42 H184 M172 100 H184 M172 158 H184"/>
+    <rect class="s" x="184" y="26" width="52" height="32"/><text x="210" y="47" text-anchor="middle">A1</text>
+    <rect class="s" x="184" y="84" width="52" height="32"/><text x="210" y="105" text-anchor="middle">A2</text>
+    <rect class="s" x="184" y="142" width="52" height="32"/><text x="210" y="163" text-anchor="middle">A3</text>
+    <path class="r" d="M236 42 H250 V158 H236 M236 100 H262"/>
+    <rect class="rf" x="262" y="80" width="50" height="40"/><text class="w" x="287" y="105" text-anchor="middle">Judge</text>
+  </svg>
+</template>
+<template id="fig-sage">
+  <svg viewBox="0 0 320 200" role="img" aria-label="SAGE: five agents around shared theory knowledge">
+    <g class="r"><path d="M160 100 L160 32"/><path d="M160 100 L226 78"/><path d="M160 100 L200 160"/><path d="M160 100 L120 160"/><path d="M160 100 L94 78"/></g>
+    <circle class="rf" cx="160" cy="100" r="28"/><text class="w" x="160" y="97" text-anchor="middle">46</text><text class="w" x="160" y="111" text-anchor="middle" style="font-size:9px">theories</text>
+    <g class="f"><circle cx="160" cy="28" r="14"/><circle cx="230" cy="76" r="14"/><circle cx="204" cy="164" r="14"/><circle cx="116" cy="164" r="14"/><circle cx="90" cy="76" r="14"/></g>
+    <text x="22" y="190">5 agents</text><text x="298" y="190" text-anchor="end">127 principles</text>
+  </svg>
+</template>
+<template id="fig-prism">
+  <svg viewBox="0 0 320 200" role="img" aria-label="PRISM: a plain-language question over a traffic map">
+    <g class="s" style="stroke-width:1.5"><path d="M20 40 H300 M20 80 H300 M20 120 H300 M20 160 H300 M60 20 V180 M120 20 V180 M180 20 V180 M240 20 V180"/></g>
+    <path class="r" style="stroke-width:6" d="M60 160 V120 H180 V80 H240 V40"/>
+    <circle class="rf" cx="240" cy="40" r="8"/>
+    <rect class="f" x="24" y="24" width="150" height="34"/><text class="w" x="34" y="46">Why is this road slow?</text>
+  </svg>
+</template>
+<template id="fig-situ">
+  <svg viewBox="0 0 320 200" role="img" aria-label="Situation recognition: one image, several verb labels linked in a graph">
+    <rect class="s" x="16" y="40" width="110" height="120"/><path class="s" d="M16 140 L56 96 L84 124 L104 104 L126 128"/><circle class="f" cx="96" cy="70" r="10"/>
+    <path class="s" d="M126 100 H160"/>
+    <g class="r"><path d="M196 52 L268 92 L210 150 Z"/></g>
+    <g class="f"><circle cx="196" cy="52" r="7"/><circle cx="268" cy="92" r="7"/><circle cx="210" cy="150" r="7"/></g>
+    <text x="196" y="38" text-anchor="middle">riding</text><text x="276" y="80">racing</text><text x="210" y="174" text-anchor="middle">jumping</text>
+  </svg>
+</template>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const root = document.documentElement;
+  const EMAIL = 'ryan778170@gmail.com';
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ---------- language ---------- */
+  let lang = 'en';
+  try { lang = localStorage.getItem('lang') || (navigator.language.startsWith('zh') ? 'zh' : 'en'); } catch (e) {}
+  const i18n = document.querySelectorAll('[data-zh]');
+  i18n.forEach(el => el.dataset.en = el.innerHTML);
+  const T = (en, zh) => lang === 'zh' ? zh : en;
+  function applyLang() {
+    root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    i18n.forEach(el => el.innerHTML = lang === 'zh' ? el.dataset.zh : el.dataset.en);
+    document.querySelectorAll('.js-lang').forEach(b => { b.textContent = lang === 'zh' ? 'EN' : '中'; });
+    applyInvLabel();
+    if (current) now.textContent = lang === 'zh' ? current.dataset.nameZh : current.dataset.name;
+  }
+  function toggleLang() { lang = lang === 'zh' ? 'en' : 'zh'; try { localStorage.setItem('lang', lang); } catch (e) {} applyLang(); }
+  document.querySelectorAll('.js-lang').forEach(b => b.addEventListener('click', toggleLang));
+
+  /* ---------- optional profile links: shown only when filled in ---------- */
+  document.querySelectorAll('.js-optional').forEach(sp => { const a = sp.querySelector('a'); if (!a.getAttribute('href')) sp.remove(); });
+
+  /* ---------- toast ---------- */
+  const toastEl = document.getElementById('toast'); let tt;
+  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 1700); }
+
+  /* ---------- copy ---------- */
+  async function copy(text, msg) {
+    try { await navigator.clipboard.writeText(text); toast(msg); }
+    catch (e) { toast(T('Copy failed, select it manually', '复制失败，请手动选择')); }
+  }
+  const copyEmail = () => copy(EMAIL, T('Email copied', '邮箱已复制'));
+  document.querySelectorAll('.js-copy').forEach(b => b.addEventListener('click', copyEmail));
+  document.querySelectorAll('.js-bib').forEach(b => b.addEventListener('click', () =>
+    copy(document.getElementById(b.dataset.bib).textContent.trim(), T('BibTeX copied', 'BibTeX 已复制'))));
+
+  /* ---------- invert ---------- */
+  const invs = document.querySelectorAll('.js-invert');
+  function applyInvLabel() { const on = root.classList.contains('inv'); invs.forEach(b => { b.setAttribute('aria-pressed', on); b.textContent = on ? T('Normal', '正常') : T('Invert', '反色'); }); }
+  function toggleInv() { root.classList.toggle('inv'); try { localStorage.setItem('inv', root.classList.contains('inv') ? '1' : '0'); } catch (e) {} applyInvLabel(); }
+  try { if (localStorage.getItem('inv') === '1') root.classList.add('inv'); } catch (e) {}
+  invs.forEach(b => b.addEventListener('click', toggleInv));
+
+  /* ---------- hero name ---------- */
+  const letters = [];
+  document.querySelectorAll('.hero-name .line').forEach(l => {
+    const t = l.textContent; l.textContent = '';
+    [...t].forEach(ch => { const s = document.createElement('span'); s.textContent = ch; l.appendChild(s); letters.push({el:s, cur:75, tgt:75, state:'home'}); });
+  });
+  const hero = document.getElementById('hero');
+  const MIN = 62, MAX = 125, REST = 75; let px = null, py = null, ticking = false;
+  function aim() {
+    letters.forEach(o => {
+      if (px === null || o.state !== 'home') { o.tgt = REST; return; }
+      const r = o.el.getBoundingClientRect();
+      const d = Math.hypot(px - (r.left + r.width / 2), (py - (r.top + r.height / 2)) * 1.4);
+      const k = Math.max(0, 1 - d / (innerWidth * 0.32));
+      o.tgt = MIN + (MAX - MIN) * k * k + (k === 0 ? 4 : 0);
+    });
+  }
+  function tick() {
+    let moving = false;
+    letters.forEach(o => { o.cur += (o.tgt - o.cur) * 0.14; if (Math.abs(o.tgt - o.cur) > 0.2) moving = true; o.el.style.fontVariationSettings = `"wdth" ${o.cur.toFixed(1)}`; });
+    if (moving) requestAnimationFrame(tick); else ticking = false;
+  }
+  const kick = () => { aim(); if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
+  if (!reduce) {
+    hero.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; kick(); });
+    hero.addEventListener('pointerleave', () => { px = null; kick(); });
+    hero.addEventListener('touchmove', e => { const t = e.touches[0]; px = t.clientX; py = t.clientY; kick(); }, {passive:true});
+    hero.addEventListener('touchend', () => { px = null; kick(); });
+    const t0 = performance.now(), dur = 1400;
+    (function sweep(t) {
+      const k = Math.min((t - t0) / dur, 1), r = hero.querySelector('.hero-name').getBoundingClientRect();
+      px = r.left + r.width * k; py = r.top + r.height / 2; kick();
+      if (k < 1) requestAnimationFrame(sweep); else { px = null; kick(); }
+    })(t0);
+  }
+
+  /* ---------- robot arm: follows the pointer, picks up letters ---------- */
+  (() => {
+    const svg = document.getElementById('arm'), bio = document.getElementById('hero-bio');
+    const NS = 'http://www.w3.org/2000/svg';
+    const mk = (tag, at, par = svg) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); par.appendChild(e); return e; };
+    const base = mk('rect', {class:'fl'}), pillar = mk('rect', {class:'fl'});
+    const label = mk('text', {'text-anchor':'middle', style:'fill:var(--paper);font-weight:800'}); label.textContent = 'YW-2';
+    const l1 = mk('line', {class:'ln'}), l1i = mk('line', {stroke:'var(--paper)', 'stroke-linecap':'round'}), l2 = mk('line', {class:'ln'});
+    const gp = mk('g', {}), palm = mk('rect', {class:'fl'}, gp), f1 = mk('path', {class:'rd'}, gp), f2 = mk('path', {class:'rd'}, gp);
+    const j0 = mk('circle', {class:'bg'}), j0d = mk('circle', {class:'rdf'}), j1 = mk('circle', {class:'bg'}), j2 = mk('circle', {class:'bg'});
+
+    let W = 0, H = 0, L1, L2, G, k, home, mob;
+    const st = {bx:0, q1:-2.2, q2:1.4, g:-1.6, open:1}, tg = {...st};
+    const SMALL = 0.3;
+
+    function layout() {
+      const hr = hero.getBoundingClientRect(), br = bio.getBoundingClientRect();
+      W = hr.width; H = Math.max(120, br.top - hr.top); mob = W < 768;
+      svg.style.height = H + 'px'; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      L1 = Math.min(H * (mob ? 0.38 : 0.4), 290); L2 = L1 * 0.85; k = L1 / 150; G = 44 * k;
+      home = mob ? W - 34 * k - 16 : W - Math.max(150, W * 0.16);
+      if (!st.bx) { st.bx = tg.bx = home; }
+      base.setAttribute('width', 100*k); base.setAttribute('height', 28*k); base.setAttribute('y', H - 28*k);
+      pillar.setAttribute('width', 36*k); pillar.setAttribute('height', 20*k); pillar.setAttribute('y', H - 48*k);
+      label.style.fontSize = (10*k) + 'px'; label.setAttribute('y', H - 10*k);
+      l1.setAttribute('stroke-width', 22*k); l1i.setAttribute('stroke-width', 2*k); l2.setAttribute('stroke-width', 15*k);
+      palm.setAttribute('x', -4*k); palm.setAttribute('y', -13*k); palm.setAttribute('width', 22*k); palm.setAttribute('height', 26*k);
+      f1.setAttribute('stroke-width', 7*k); f2.setAttribute('stroke-width', 7*k);
+      j0.setAttribute('r', 17*k); j0.setAttribute('stroke-width', 5*k); j0d.setAttribute('r', 5*k);
+      j1.setAttribute('r', 13*k); j1.setAttribute('stroke-width', 5*k); j2.setAttribute('r', 9*k); j2.setAttribute('stroke-width', 4*k);
+    }
+    const shoulder = bx => ({x: bx, y: H - 50*k});
+
+    function ikAll(bx, wx, wy) {         // both elbow solutions, elbow-up first
+      const S = shoulder(bx), dx = wx - S.x, dy = wy - S.y, a = Math.atan2(dy, dx);
+      const d = Math.min(Math.max(Math.hypot(dx, dy), Math.abs(L1 - L2) + 5), L1 + L2 - 1);
+      const q = Math.acos(Math.max(-1, Math.min(1, (d*d - L1*L1 - L2*L2) / (2*L1*L2))));
+      return [q, -q].map(q2 => {
+        const q1 = a - Math.atan2(L2*Math.sin(q2), L1 + L2*Math.cos(q2));
+        const ey = S.y + L1*Math.sin(q1), ex = S.x + L1*Math.cos(q1);
+        return {q1, q2, score: ey + ((ex > W - 14*k || ex < 14*k) ? 1e4 : 0)};
+      }).sort((m, n) => m.score - n.score);
+    }
+    const ik = (bx, wx, wy) => ikAll(bx, wx, wy)[0];
+    const wristOf = s => { const S = shoulder(s.bx); return {x: S.x + L1*Math.cos(s.q1) + L2*Math.cos(s.q1 + s.q2), y: S.y + L1*Math.sin(s.q1) + L2*Math.sin(s.q1 + s.q2)}; };
+    const tipOf = s => { const w = wristOf(s); return {x: w.x + G*Math.cos(s.g), y: w.y + G*Math.sin(s.g)}; };
+    function aimAt(wx, wy, g, bx) {
+      if (bx !== undefined) tg.bx = Math.min(Math.max(bx, 40*k), W - 40*k);
+      wy = Math.min(wy, H - 20*k);
+      const r = ik(tg.bx, wx, wy); tg.q1 = r.q1; tg.q2 = r.q2;
+      if (g === undefined) { const w = wristOf(tg); tg.g = (Math.abs(wx - w.x) + Math.abs(wy - w.y) < 2) ? r.q1 + r.q2 : Math.atan2(wy - w.y, wx - w.x); }
+      else tg.g = g;
+    }
+
+    /* obstacle avoidance: text in the hero is off-limits unless a letter is being picked */
+    let obs = [];
+    function readObstacles() {
+      const hr = hero.getBoundingClientRect(), pad = 10;
+      const box = r => ({l: r.left - hr.left - pad, t: r.top - hr.top - pad, r: r.right - hr.left + pad, b: r.bottom - hr.top + pad});
+      obs = [];
+      const top = document.getElementById('hero-top'); if (top) obs.push(box(top.getBoundingClientRect()));
+      const hint = document.getElementById('hero-hint'); if (hint && hint.offsetParent) obs.push(box(hint.getBoundingClientRect()));
+      L.forEach(o => { if (o.state === 'home' && !o.el.style.transform) obs.push(box(o.el.getBoundingClientRect())); });
+    }
+    function clearPose(p) {
+      const S = shoulder(p.bx), E = {x: S.x + L1*Math.cos(p.q1), y: S.y + L1*Math.sin(p.q1)};
+      const Wr = {x: E.x + L2*Math.cos(p.q1 + p.q2), y: E.y + L2*Math.sin(p.q1 + p.q2)};
+      const T = {x: Wr.x + (G + 10*k)*Math.cos(p.g), y: Wr.y + (G + 10*k)*Math.sin(p.g)};
+      for (const [A, B, rad] of [[S, E, 12*k], [E, Wr, 9*k], [Wr, T, 14*k]]) {
+        if (Math.min(A.x, B.x) < -rad || Math.max(A.x, B.x) > W + rad) return false;
+        const n = Math.max(2, Math.ceil(Math.hypot(B.x - A.x, B.y - A.y) / 6));
+        for (let i = 0; i <= n; i++) {
+          const x = A.x + (B.x - A.x)*i/n, y = A.y + (B.y - A.y)*i/n;
+          for (const o of obs) if (x > o.l - rad && x < o.r + rad && y > o.t - rad && y < o.b + rad) return false;
+        }
+      }
+      return true;
+    }
+    function aimSafe(px, py) {             // reach toward (px,py) as far as possible without touching text
+      const R = {x: tg.bx - L1*0.45, y: H - L1*0.55};
+      for (let f = 1; f >= 0; f -= 0.1) {
+        const wx = R.x + (px - R.x)*f, wy = Math.min(R.y + (py - R.y)*f, H - 20*k);
+        for (const sol of ikAll(tg.bx, wx, wy)) {
+          const p = {bx: tg.bx, q1: sol.q1, q2: sol.q2, g: 0};
+          const S = shoulder(p.bx), w = {x: S.x + L1*Math.cos(p.q1) + L2*Math.cos(p.q1 + p.q2), y: S.y + L1*Math.sin(p.q1) + L2*Math.sin(p.q1 + p.q2)};
+          p.g = Math.hypot(px - w.x, py - w.y) < 2 ? p.q1 + p.q2 : Math.atan2(py - w.y, px - w.x);
+          if (clearPose(p)) { tg.q1 = p.q1; tg.q2 = p.q2; tg.g = p.g; return; }
+        }
+      }
+      // nothing clear: fold up next to the base
+      const sol = ik(tg.bx, tg.bx - L1*0.3, H - L1*0.4); tg.q1 = sol.q1; tg.q2 = sol.q2; tg.g = sol.q1 + sol.q2;
+    }
+    const lerpA = (a, b, f) => { let d = b - a; while (d > Math.PI) d -= 2*Math.PI; while (d < -Math.PI) d += 2*Math.PI; return a + d*f; };
+
+    function draw() {
+      const S = shoulder(st.bx), e = {x: S.x + L1*Math.cos(st.q1), y: S.y + L1*Math.sin(st.q1)}, w = wristOf(st);
+      base.setAttribute('x', st.bx - 50*k); pillar.setAttribute('x', st.bx - 18*k); label.setAttribute('x', st.bx);
+      l1.setAttribute('x1', S.x); l1.setAttribute('y1', S.y); l1.setAttribute('x2', e.x); l1.setAttribute('y2', e.y);
+      const ux = (e.x - S.x) / L1, uy = (e.y - S.y) / L1;
+      l1i.setAttribute('x1', S.x + ux*24*k); l1i.setAttribute('y1', S.y + uy*24*k); l1i.setAttribute('x2', e.x - ux*24*k); l1i.setAttribute('y2', e.y - uy*24*k);
+      l2.setAttribute('x1', e.x); l2.setAttribute('y1', e.y); l2.setAttribute('x2', w.x); l2.setAttribute('y2', w.y);
+      gp.setAttribute('transform', `translate(${w.x} ${w.y}) rotate(${st.g*180/Math.PI})`);
+      const o = (4 + 12*st.open) * k;
+      f1.setAttribute('d', `M${16*k} ${-8*k} L${44*k} ${-o}`); f2.setAttribute('d', `M${16*k} ${8*k} L${44*k} ${o}`);
+      [[j0,S],[j0d,S],[j1,e],[j2,w]].forEach(([c,p]) => { c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); });
+    }
+
+    /* letters: geometry in svg coordinates (svg top-left = hero top-left) */
+    const L = letters;
+    const homeCenter = o => { const el = o.el, pr = el.offsetParent.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+      return {x: pr.left - hr.left + el.offsetLeft + el.offsetWidth/2, y: pr.top - hr.top + el.offsetTop + el.offsetHeight/2, w: el.offsetWidth, h: el.offsetHeight}; };
+    const usedSlots = () => L.filter(o => o.slot !== undefined && o.slot !== null).map(o => o.slot);
+    const freeSlot = () => { const u = usedSlots(); let i = 0; while (u.includes(i)) i++; return i; };
+    function slotCenter(o, i) {
+      const hc = homeCenter(o), sw = Math.max(...L.map(x => x.el.offsetWidth)) * SMALL + 10*k;
+      const x0 = mob ? 20 + sw/2 : W * 0.5;
+      return {x: x0 + i * sw, y: H - hc.h * SMALL / 2};
+    }
+    function place(o) {           // apply transform for a carried or parked letter
+      const hc = homeCenter(o); let c;
+      if (o.carried) { const t = tipOf(st); c = {x: t.x + o.off.x * o.s, y: t.y + o.off.y * o.s}; }
+      else if (o.slot !== null && o.slot !== undefined) c = slotCenter(o, o.slot);
+      else { o.el.style.transform = ''; return; }
+      o.el.style.transform = `translate(${c.x - hc.x}px, ${c.y - hc.y}px) scale(${o.s})`;
+    }
+
+    /* task queue */
+    const queue = []; let task = null;
+    function pickSteps(o) {
+      let grabTip;
+      return [
+        () => { const c = o.slot !== null && o.slot !== undefined ? slotCenter(o, o.slot) : homeCenter(o), h = homeCenter(o).h * (o.s || 1);
+                grabTip = {x: c.x, y: c.y - h * 0.15}; return {move: [grabTip.x, grabTip.y - G - 50*k, Math.PI/2, grabTip.x + 0.18*(L1+L2)]}; },
+        () => ({move: [grabTip.x, grabTip.y - G, Math.PI/2]}),
+        () => ({grip: 0}),
+        () => { const t = tipOf(st), hc = homeCenter(o), c = (o.slot !== null && o.slot !== undefined) ? slotCenter(o, o.slot) : hc;
+                o.off = {x: (c.x - t.x) / o.s, y: (c.y - t.y) / o.s}; o.carried = true; o.dest = (o.slot !== null && o.slot !== undefined) ? 'home' : 'slot';
+                if (o.dest === 'slot') o.slot = freeSlot(); return {}; },
+        () => { const w = wristOf(st); return {move: [w.x, w.y - 70*k, Math.PI/2]}; },
+        () => { o.sT = o.dest === 'slot' ? SMALL : 1;
+                const c = o.dest === 'slot' ? slotCenter(o, o.slot) : homeCenter(o);
+                const tip = {x: c.x - o.off.x * o.sT, y: c.y - o.off.y * o.sT};
+                return {move: [tip.x, tip.y - G, Math.PI/2, tip.x + 0.18*(L1+L2)], letter: o}; },
+        () => { o.carried = false; o.s = o.sT; if (o.dest === 'home') { o.slot = null; o.state = 'home'; } else o.state = 'parked'; place(o); return {grip: 1}; },
+        () => { const w = wristOf(st); return {move: [w.x, w.y - 60*k, Math.PI/2]}; },
+      ];
+    }
+    function enqueue(o) { if (o.state === 'busy') return; o.state = 'busy'; o.s = o.s || 1; if (o.slot === undefined) o.slot = null; queue.push(pickSteps(o)); }
+    L.forEach(o => o.el.addEventListener('click', e => { if (reduce) return; e.stopPropagation(); enqueue(o); }));
+
+    let pointer = null, carriedLetter = null;
+    function runTask(now) {
+      if (!task) { if (!queue.length) return false; task = {steps: queue.shift(), i: 0, t0: 0, cur: null}; }
+      if (!task.cur) { task.cur = task.steps[task.i]() || {}; task.t0 = now;
+        if (task.cur.move) { const [x, y, g, bx] = task.cur.move; aimAt(x, y, g, bx); }
+        if (task.cur.grip !== undefined) tg.open = task.cur.grip;
+        carriedLetter = task.cur.letter || carriedLetter; }
+      const el = now - task.t0, c = task.cur;
+      let done = true;
+      if (c.move) done = (Math.abs(lerpA(st.q1, tg.q1, 1) - st.q1) + Math.abs(lerpA(st.q2, tg.q2, 1) - st.q2) + Math.abs(lerpA(st.g, tg.g, 1) - st.g) < 0.03 && Math.abs(st.bx - tg.bx) < 2) || el > 2000;
+      if (c.grip !== undefined) done = el > 300;
+      if (done) { task.i++; task.cur = null; if (task.i >= task.steps.length) { task = null; carriedLetter = null; } }
+      return true;
+    }
+
+    let run = false, visible = true, detour = 0;
+    function loop(now) {
+      const busy = runTask(now);
+      if (!busy) {
+        tg.bx += (home - tg.bx) * 0.05;
+        readObstacles();
+        if (pointer) aimSafe(Math.min(Math.max(pointer.x, 10), W - 10), pointer.y);
+        else aimSafe(tg.bx - L1*0.55 + Math.sin(now/1600)*L1*0.35, H - L1*(mob ? 0.8 : 1.25) + Math.cos(now/1100)*L1*0.2);
+      }
+      const f = 0.12, prev = {bx: st.bx, q1: st.q1, q2: st.q2, g: st.g};
+      if (!busy && detour > 0) { detour--; const sol = ik(tg.bx, tg.bx - L1*0.3, H - L1*0.4); tg.q1 = sol.q1; tg.q2 = sol.q2; tg.g = sol.q1 + sol.q2; }
+      st.bx += (tg.bx - st.bx) * 0.08; st.q1 = lerpA(st.q1, tg.q1, f); st.q2 = lerpA(st.q2, tg.q2, f); st.g = lerpA(st.g, tg.g, f);
+      // the straight path between two clear poses can still sweep across text: if this step would touch it, back off and fold first
+      if (!busy && !clearPose(st) && clearPose(prev)) {
+        Object.assign(st, prev); detour = 24;
+        const sol = ik(st.bx, st.bx - L1*0.3, H - L1*0.4);
+        st.q1 = lerpA(st.q1, sol.q1, f); st.q2 = lerpA(st.q2, sol.q2, f); st.g = lerpA(st.g, sol.q1 + sol.q2, f);
+        if (!clearPose(st)) Object.assign(st, prev);
+      }
+      st.open += (tg.open - st.open) * 0.25;
+      L.forEach(o => { if (o.carried && o.sT !== undefined) o.s += (o.sT - o.s) * 0.08; if (o.state !== 'home' || o.el.style.transform) place(o); });
+      draw();
+      if (visible || busy) requestAnimationFrame(loop); else run = false;
+    }
+
+    const toLocal = (cx, cy) => { const r = svg.getBoundingClientRect(); return {x: cx - r.left, y: cy - r.top}; };
+    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') pointer = toLocal(e.clientX, e.clientY); });
+    hero.addEventListener('pointerleave', () => { pointer = null; });
+    hero.addEventListener('touchmove', e => { const t = e.touches[0]; pointer = toLocal(t.clientX, t.clientY); }, {passive:true});
+    hero.addEventListener('touchend', () => { pointer = null; });
+    addEventListener('pointerdown', () => { if (!task) { tg.open = 0; setTimeout(() => { if (!task) tg.open = 1; }, 260); } });
+    addEventListener('resize', () => { layout(); });
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !run && !reduce) { run = true; requestAnimationFrame(loop); } }).observe(hero);
+
+    layout(); readObstacles(); aimSafe(home - L1*0.6, H - L1*1.2); Object.assign(st, {q1: tg.q1, q2: tg.q2, g: tg.g}); draw();
+    if (document.fonts) document.fonts.ready.then(layout);
+    if (!reduce) { run = true; requestAnimationFrame(loop); }
+  })();
+
+  /* ---------- count-up ---------- */
+  if (!reduce) {
+    const counts = document.querySelectorAll('.count');
+    counts.forEach(c => c.textContent = (0).toFixed(+c.dataset.dec));
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; io.unobserve(e.target);
+      const el = e.target, to = +el.dataset.to, dec = +el.dataset.dec, t0 = performance.now();
+      (function f(t) { const k = Math.min((t - t0) / 1100, 1); el.textContent = (to * (1 - Math.pow(1 - k, 3))).toFixed(dec); if (k < 1) requestAnimationFrame(f); })(t0);
+    }), {threshold: .6});
+    counts.forEach(c => io.observe(c));
+  }
+
+  /* ---------- figures: real image if present, else schematic ---------- */
+  document.querySelectorAll('.item[data-fig]').forEach(item => {
+    const name = item.dataset.fig, slot = item.querySelector('[data-fig-slot]');
+    const useSchematic = () => { slot.innerHTML = ''; slot.appendChild(document.getElementById('fig-' + name).content.cloneNode(true)); };
+    useSchematic();
+    // 在仓库里放 images/<name>.png（例如 images/ramsd.png）就会替换成你的配图
+    const img = new Image();
+    img.onload = () => { slot.innerHTML = ''; img.alt = item.querySelector('.acc-title').textContent + ' figure'; slot.appendChild(img); };
+    img.src = 'images/' + name + '.png';
+  });
+
+  /* ---------- accordion ---------- */
+  const setOpen = (btn, open) => btn.setAttribute('aria-expanded', open);
+  document.querySelectorAll('.acc').forEach(b => b.addEventListener('click', () => setOpen(b, b.getAttribute('aria-expanded') !== 'true')));
+  document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', () => {
+    const b = document.querySelector('#' + a.dataset.open + ' .acc'); if (b) setOpen(b, true);
+  }));
+
+  /* ---------- record filter ---------- */
+  const chips = document.querySelectorAll('.chipbtn'), recs = document.querySelectorAll('.rec');
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.setAttribute('aria-pressed', x === c));
+    recs.forEach(r => r.classList.toggle('hide', c.dataset.f !== 'all' && r.dataset.t !== c.dataset.f));
+  }));
+
+  /* ---------- top bar + scroll spy ---------- */
+  const bar = document.getElementById('bar'), now = document.getElementById('now'); let current = null;
+  new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting), {threshold: .05}).observe(hero);
+  const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { current = e.target; now.textContent = lang === 'zh' ? current.dataset.nameZh : current.dataset.name; } }),
+    {rootMargin: '-45% 0px -50% 0px'});
+  document.querySelectorAll('section[data-name]').forEach(s => spy.observe(s));
+
+  /* ---------- shortcuts ---------- */
+  const help = document.getElementById('help');
+  const openHelp = () => { if (help.open) return; if (help.showModal) help.showModal(); else help.setAttribute('open', ''); };
+  document.querySelectorAll('.js-help').forEach(b => b.addEventListener('click', openHelp));
+  const closeHelp = () => { if (help.close) help.close(); else help.removeAttribute('open'); };
+  help.querySelector('[data-close]').addEventListener('click', closeHelp);
+  help.addEventListener('click', e => { if (e.target === help) closeHelp(); });
+  const go = id => document.getElementById(id).scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+    if (help.open && e.key !== '?') return;
+    switch (e.key.toLowerCase()) {
+      case 'n': go('news'); break;
+      case 'r': go('results'); break;
+      case 'p': go('work'); break;
+      case 'c': go('record'); break;
+      case 't': go('top'); break;
+      case 'e': copyEmail(); break;
+      case 'i': toggleInv(); toast(root.classList.contains('inv') ? T('Inverted', '已反色') : T('Normal colours', '已恢复')); break;
+      case 'l': toggleLang(); break;
+      case '?': help.open ? closeHelp() : openHelp(); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+
+  applyLang();
+})();
+</script>
+</body>
+</html>
