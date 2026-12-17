@@ -516,6 +516,7 @@
     const SMALL = 0.3;
 
     function layout() {
+      measureEnvelope();
       const hr = hero.getBoundingClientRect(), br = bio.getBoundingClientRect();
       W = hr.width; H = Math.max(120, br.top - hr.top); mob = W < 768;
       svg.style.height = H + 'px'; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -563,6 +564,21 @@
       const top = document.getElementById('hero-top'); if (top) obs.push(box(top.getBoundingClientRect()));
       const hint = document.getElementById('hero-hint'); if (hint && hint.offsetParent) obs.push(box(hint.getBoundingClientRect()));
       L.forEach(o => { if (o.state === 'home' && !o.el.style.transform) obs.push(box(o.el.getBoundingClientRect())); });
+      // each line's furthest reach when its last letters are stretched by the cursor
+      document.querySelectorAll('.hero-name .line').forEach((ln, i) => {
+        const r = ln.getBoundingClientRect(), last = ln.lastElementChild.getBoundingClientRect();
+        if (envRight[i]) obs.push({l: last.left - hr.left - pad, t: r.top - hr.top - pad, r: envRight[i] - hr.left + pad, b: r.bottom - hr.top + pad});
+      });
+    }
+    let envRight = [];
+    function measureEnvelope() {          // stretch the last two letters of each line to the max, measure, restore
+      envRight = [...document.querySelectorAll('.hero-name .line')].map(ln => {
+        const kids = [...ln.children], saved = kids.map(c => c.style.fontVariationSettings);
+        kids.forEach((c, j) => c.style.fontVariationSettings = `"wdth" ${j === kids.length - 1 ? 125 : j === kids.length - 2 ? 110 : 75}`);
+        const right = ln.lastElementChild.getBoundingClientRect().right;
+        kids.forEach((c, j) => c.style.fontVariationSettings = saved[j]);
+        return right;
+      });
     }
     function clearPose(p) {
       const S = shoulder(p.bx), E = {x: S.x + L1*Math.cos(p.q1), y: S.y + L1*Math.sin(p.q1)};
@@ -578,6 +594,13 @@
       }
       return true;
     }
+    function foldPose(bx) {
+      const sols = ikAll(bx, bx - L1*0.3, H - L1*0.4).map(o => ({bx, q1: o.q1, q2: o.q2, g: o.q1 + o.q2}));
+      const ok = sols.filter(clearPose);
+      if (ok.length) return ok[0];
+      const ey = p => shoulder(bx).y + L1*Math.sin(p.q1);
+      return sols.sort((a, b) => ey(b) - ey(a))[0];          // lower elbow
+    }
     function aimSafe(px, py) {             // reach toward (px,py) as far as possible without touching text
       const R = {x: tg.bx - L1*0.45, y: H - L1*0.55};
       for (let f = 1; f >= 0; f -= 0.1) {
@@ -590,7 +613,7 @@
         }
       }
       // nothing clear: fold up next to the base
-      const sol = ik(tg.bx, tg.bx - L1*0.3, H - L1*0.4); tg.q1 = sol.q1; tg.q2 = sol.q2; tg.g = sol.q1 + sol.q2;
+      const fp = foldPose(tg.bx); tg.q1 = fp.q1; tg.q2 = fp.q2; tg.g = fp.g;
     }
     const lerpA = (a, b, f) => { let d = b - a; while (d > Math.PI) d -= 2*Math.PI; while (d < -Math.PI) d += 2*Math.PI; return a + d*f; };
 
@@ -675,13 +698,13 @@
         else aimSafe(tg.bx - L1*0.55 + Math.sin(now/1600)*L1*0.35, H - L1*(mob ? 0.8 : 1.25) + Math.cos(now/1100)*L1*0.2);
       }
       const f = 0.12, prev = {bx: st.bx, q1: st.q1, q2: st.q2, g: st.g};
-      if (!busy && detour > 0) { detour--; const sol = ik(tg.bx, tg.bx - L1*0.3, H - L1*0.4); tg.q1 = sol.q1; tg.q2 = sol.q2; tg.g = sol.q1 + sol.q2; }
+      if (!busy && detour > 0) { detour--; const fp = foldPose(tg.bx); tg.q1 = fp.q1; tg.q2 = fp.q2; tg.g = fp.g; }
       st.bx += (tg.bx - st.bx) * 0.08; st.q1 = lerpA(st.q1, tg.q1, f); st.q2 = lerpA(st.q2, tg.q2, f); st.g = lerpA(st.g, tg.g, f);
       // the straight path between two clear poses can still sweep across text: if this step would touch it, back off and fold first
       if (!busy && !clearPose(st) && clearPose(prev)) {
         Object.assign(st, prev); detour = 24;
-        const sol = ik(st.bx, st.bx - L1*0.3, H - L1*0.4);
-        st.q1 = lerpA(st.q1, sol.q1, f); st.q2 = lerpA(st.q2, sol.q2, f); st.g = lerpA(st.g, sol.q1 + sol.q2, f);
+        const fp = foldPose(st.bx);
+        st.q1 = lerpA(st.q1, fp.q1, f); st.q2 = lerpA(st.q2, fp.q2, f); st.g = lerpA(st.g, fp.g, f);
         if (!clearPose(st)) Object.assign(st, prev);
       }
       st.open += (tg.open - st.open) * 0.25;
