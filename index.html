@@ -99,9 +99,6 @@
 
   <!-- hero -->
   <header id="hero" class="row relative min-h-[100svh] content-between py-8 overflow-hidden">
-    <!-- robot arm: spans the hero, base slides along the rule; drawn by script -->
-    <svg id="arm" class="pointer-events-none absolute left-0 top-0 w-full z-[5]" aria-hidden="true"></svg>
-    <div class="order-2 col-span-12 h-[24vh] md:h-0" aria-hidden="true"></div>
     <div id="hero-top" class="order-0 col-span-12 relative z-10 flex justify-between gap-4 text-sm font-medium">
       <span data-zh="美国 罗德岛州 普罗维登斯">Providence, RI</span>
       <span class="flex gap-4 whitespace-nowrap">
@@ -116,7 +113,7 @@
         <span class="line block whitespace-nowrap" aria-hidden="true">YAN</span>
         <span class="line block whitespace-nowrap" aria-hidden="true">WANG</span>
       </h1>
-      <p id="hero-hint" class="mt-8 text-sm text-mute hidden md:block md:max-w-[46%]" aria-hidden="true" data-zh="移动鼠标，字母会伸缩；点一个字母，机械臂会把它搬走，再点一下放回原位。按 ? 查看快捷键。">Move your cursor to stretch the letters. Click a letter and the arm will move it; click it again to put it back. Press ? for shortcuts.</p>
+      <p id="hero-hint" class="mt-8 text-sm text-mute hidden md:block" aria-hidden="true" data-zh="把鼠标移过名字，字母会伸缩。按 ? 查看快捷键。">Move your cursor across the name to stretch the letters. Press ? for shortcuts.</p>
     </div>
 
     <div id="hero-bio" class="order-3 col-span-12 row relative z-10 bg-paper border-t-4 border-ink pt-5">
@@ -468,13 +465,13 @@
   const letters = [];
   document.querySelectorAll('.hero-name .line').forEach(l => {
     const t = l.textContent; l.textContent = '';
-    [...t].forEach(ch => { const s = document.createElement('span'); s.textContent = ch; l.appendChild(s); letters.push({el:s, cur:75, tgt:75, state:'home'}); });
+    [...t].forEach(ch => { const s = document.createElement('span'); s.textContent = ch; l.appendChild(s); letters.push({el:s, cur:75, tgt:75}); });
   });
   const hero = document.getElementById('hero');
   const MIN = 62, MAX = 125, REST = 75; let px = null, py = null, ticking = false;
   function aim() {
     letters.forEach(o => {
-      if (px === null || o.state !== 'home') { o.tgt = REST; return; }
+      if (px === null) { o.tgt = REST; return; }
       const r = o.el.getBoundingClientRect();
       const d = Math.hypot(px - (r.left + r.width / 2), (py - (r.top + r.height / 2)) * 1.4);
       const k = Math.max(0, 1 - d / (innerWidth * 0.32));
@@ -499,233 +496,6 @@
       if (k < 1) requestAnimationFrame(sweep); else { px = null; kick(); }
     })(t0);
   }
-
-  /* ---------- robot arm: follows the pointer, picks up letters ---------- */
-  (() => {
-    const svg = document.getElementById('arm'), bio = document.getElementById('hero-bio');
-    const NS = 'http://www.w3.org/2000/svg';
-    const mk = (tag, at, par = svg) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); par.appendChild(e); return e; };
-    const base = mk('rect', {class:'fl'}), pillar = mk('rect', {class:'fl'});
-    const label = mk('text', {'text-anchor':'middle', style:'fill:var(--paper);font-weight:800'}); label.textContent = 'YW-2';
-    const l1 = mk('line', {class:'ln'}), l1i = mk('line', {stroke:'var(--paper)', 'stroke-linecap':'round'}), l2 = mk('line', {class:'ln'});
-    const gp = mk('g', {}), palm = mk('rect', {class:'fl'}, gp), f1 = mk('path', {class:'rd'}, gp), f2 = mk('path', {class:'rd'}, gp);
-    const j0 = mk('circle', {class:'bg'}), j0d = mk('circle', {class:'rdf'}), j1 = mk('circle', {class:'bg'}), j2 = mk('circle', {class:'bg'});
-
-    let W = 0, H = 0, L1, L2, G, k, home, mob;
-    const st = {bx:0, q1:-2.2, q2:1.4, g:-1.6, open:1}, tg = {...st};
-    const SMALL = 0.3;
-
-    function layout() {
-      measureEnvelope();
-      const hr = hero.getBoundingClientRect(), br = bio.getBoundingClientRect();
-      W = hr.width; H = Math.max(120, br.top - hr.top); mob = W < 768;
-      svg.style.height = H + 'px'; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-      L1 = Math.min(H * (mob ? 0.38 : 0.4), 290); L2 = L1 * 0.85; k = L1 / 150; G = 44 * k;
-      home = mob ? W - 34 * k - 16 : W - Math.max(150, W * 0.16);
-      if (!st.bx) { st.bx = tg.bx = home; }
-      base.setAttribute('width', 100*k); base.setAttribute('height', 28*k); base.setAttribute('y', H - 28*k);
-      pillar.setAttribute('width', 36*k); pillar.setAttribute('height', 20*k); pillar.setAttribute('y', H - 48*k);
-      label.style.fontSize = (10*k) + 'px'; label.setAttribute('y', H - 10*k);
-      l1.setAttribute('stroke-width', 22*k); l1i.setAttribute('stroke-width', 2*k); l2.setAttribute('stroke-width', 15*k);
-      palm.setAttribute('x', -4*k); palm.setAttribute('y', -13*k); palm.setAttribute('width', 22*k); palm.setAttribute('height', 26*k);
-      f1.setAttribute('stroke-width', 7*k); f2.setAttribute('stroke-width', 7*k);
-      j0.setAttribute('r', 17*k); j0.setAttribute('stroke-width', 5*k); j0d.setAttribute('r', 5*k);
-      j1.setAttribute('r', 13*k); j1.setAttribute('stroke-width', 5*k); j2.setAttribute('r', 9*k); j2.setAttribute('stroke-width', 4*k);
-    }
-    const shoulder = bx => ({x: bx, y: H - 50*k});
-
-    function ikAll(bx, wx, wy) {         // both elbow solutions, elbow-up first
-      const S = shoulder(bx), dx = wx - S.x, dy = wy - S.y, a = Math.atan2(dy, dx);
-      const d = Math.min(Math.max(Math.hypot(dx, dy), Math.abs(L1 - L2) + 5), L1 + L2 - 1);
-      const q = Math.acos(Math.max(-1, Math.min(1, (d*d - L1*L1 - L2*L2) / (2*L1*L2))));
-      return [q, -q].map(q2 => {
-        const q1 = a - Math.atan2(L2*Math.sin(q2), L1 + L2*Math.cos(q2));
-        const ey = S.y + L1*Math.sin(q1), ex = S.x + L1*Math.cos(q1);
-        return {q1, q2, score: ey + ((ex > W - 14*k || ex < 14*k) ? 1e4 : 0)};
-      }).sort((m, n) => m.score - n.score);
-    }
-    const ik = (bx, wx, wy) => ikAll(bx, wx, wy)[0];
-    const wristOf = s => { const S = shoulder(s.bx); return {x: S.x + L1*Math.cos(s.q1) + L2*Math.cos(s.q1 + s.q2), y: S.y + L1*Math.sin(s.q1) + L2*Math.sin(s.q1 + s.q2)}; };
-    const tipOf = s => { const w = wristOf(s); return {x: w.x + G*Math.cos(s.g), y: w.y + G*Math.sin(s.g)}; };
-    function aimAt(wx, wy, g, bx) {
-      if (bx !== undefined) tg.bx = Math.min(Math.max(bx, 40*k), W - 40*k);
-      wy = Math.min(wy, H - 20*k);
-      const r = ik(tg.bx, wx, wy); tg.q1 = r.q1; tg.q2 = r.q2;
-      if (g === undefined) { const w = wristOf(tg); tg.g = (Math.abs(wx - w.x) + Math.abs(wy - w.y) < 2) ? r.q1 + r.q2 : Math.atan2(wy - w.y, wx - w.x); }
-      else tg.g = g;
-    }
-
-    /* obstacle avoidance: text in the hero is off-limits unless a letter is being picked */
-    let obs = [];
-    function readObstacles() {
-      const hr = hero.getBoundingClientRect(), pad = 10;
-      const box = r => ({l: r.left - hr.left - pad, t: r.top - hr.top - pad, r: r.right - hr.left + pad, b: r.bottom - hr.top + pad});
-      obs = [];
-      const top = document.getElementById('hero-top'); if (top) obs.push(box(top.getBoundingClientRect()));
-      const hint = document.getElementById('hero-hint'); if (hint && hint.offsetParent) obs.push(box(hint.getBoundingClientRect()));
-      L.forEach(o => { if (o.state === 'home' && !o.el.style.transform) obs.push(box(o.el.getBoundingClientRect())); });
-      // each line's furthest reach when its last letters are stretched by the cursor
-      document.querySelectorAll('.hero-name .line').forEach((ln, i) => {
-        const r = ln.getBoundingClientRect(), last = ln.lastElementChild.getBoundingClientRect();
-        if (envRight[i]) obs.push({l: last.left - hr.left - pad, t: r.top - hr.top - pad, r: envRight[i] - hr.left + pad, b: r.bottom - hr.top + pad});
-      });
-    }
-    let envRight = [];
-    function measureEnvelope() {          // stretch the last two letters of each line to the max, measure, restore
-      envRight = [...document.querySelectorAll('.hero-name .line')].map(ln => {
-        const kids = [...ln.children], saved = kids.map(c => c.style.fontVariationSettings);
-        kids.forEach((c, j) => c.style.fontVariationSettings = `"wdth" ${j === kids.length - 1 ? 125 : j === kids.length - 2 ? 110 : 75}`);
-        const right = ln.lastElementChild.getBoundingClientRect().right;
-        kids.forEach((c, j) => c.style.fontVariationSettings = saved[j]);
-        return right;
-      });
-    }
-    function clearPose(p) {
-      const S = shoulder(p.bx), E = {x: S.x + L1*Math.cos(p.q1), y: S.y + L1*Math.sin(p.q1)};
-      const Wr = {x: E.x + L2*Math.cos(p.q1 + p.q2), y: E.y + L2*Math.sin(p.q1 + p.q2)};
-      const T = {x: Wr.x + (G + 10*k)*Math.cos(p.g), y: Wr.y + (G + 10*k)*Math.sin(p.g)};
-      for (const [A, B, rad] of [[S, E, 12*k], [E, Wr, 9*k], [Wr, T, 14*k]]) {
-        if (Math.min(A.x, B.x) < -rad || Math.max(A.x, B.x) > W + rad) return false;
-        const n = Math.max(2, Math.ceil(Math.hypot(B.x - A.x, B.y - A.y) / 6));
-        for (let i = 0; i <= n; i++) {
-          const x = A.x + (B.x - A.x)*i/n, y = A.y + (B.y - A.y)*i/n;
-          for (const o of obs) if (x > o.l - rad && x < o.r + rad && y > o.t - rad && y < o.b + rad) return false;
-        }
-      }
-      return true;
-    }
-    function foldPose(bx) {
-      const sols = ikAll(bx, bx - L1*0.3, H - L1*0.4).map(o => ({bx, q1: o.q1, q2: o.q2, g: o.q1 + o.q2}));
-      const ok = sols.filter(clearPose);
-      if (ok.length) return ok[0];
-      const ey = p => shoulder(bx).y + L1*Math.sin(p.q1);
-      return sols.sort((a, b) => ey(b) - ey(a))[0];          // lower elbow
-    }
-    function aimSafe(px, py) {             // reach toward (px,py) as far as possible without touching text
-      const R = {x: tg.bx - L1*0.45, y: H - L1*0.55};
-      for (let f = 1; f >= 0; f -= 0.1) {
-        const wx = R.x + (px - R.x)*f, wy = Math.min(R.y + (py - R.y)*f, H - 20*k);
-        for (const sol of ikAll(tg.bx, wx, wy)) {
-          const p = {bx: tg.bx, q1: sol.q1, q2: sol.q2, g: 0};
-          const S = shoulder(p.bx), w = {x: S.x + L1*Math.cos(p.q1) + L2*Math.cos(p.q1 + p.q2), y: S.y + L1*Math.sin(p.q1) + L2*Math.sin(p.q1 + p.q2)};
-          p.g = Math.hypot(px - w.x, py - w.y) < 2 ? p.q1 + p.q2 : Math.atan2(py - w.y, px - w.x);
-          if (clearPose(p)) { tg.q1 = p.q1; tg.q2 = p.q2; tg.g = p.g; return; }
-        }
-      }
-      // nothing clear: fold up next to the base
-      const fp = foldPose(tg.bx); tg.q1 = fp.q1; tg.q2 = fp.q2; tg.g = fp.g;
-    }
-    const lerpA = (a, b, f) => { let d = b - a; while (d > Math.PI) d -= 2*Math.PI; while (d < -Math.PI) d += 2*Math.PI; return a + d*f; };
-
-    function draw() {
-      const S = shoulder(st.bx), e = {x: S.x + L1*Math.cos(st.q1), y: S.y + L1*Math.sin(st.q1)}, w = wristOf(st);
-      base.setAttribute('x', st.bx - 50*k); pillar.setAttribute('x', st.bx - 18*k); label.setAttribute('x', st.bx);
-      l1.setAttribute('x1', S.x); l1.setAttribute('y1', S.y); l1.setAttribute('x2', e.x); l1.setAttribute('y2', e.y);
-      const ux = (e.x - S.x) / L1, uy = (e.y - S.y) / L1;
-      l1i.setAttribute('x1', S.x + ux*24*k); l1i.setAttribute('y1', S.y + uy*24*k); l1i.setAttribute('x2', e.x - ux*24*k); l1i.setAttribute('y2', e.y - uy*24*k);
-      l2.setAttribute('x1', e.x); l2.setAttribute('y1', e.y); l2.setAttribute('x2', w.x); l2.setAttribute('y2', w.y);
-      gp.setAttribute('transform', `translate(${w.x} ${w.y}) rotate(${st.g*180/Math.PI})`);
-      const o = (4 + 12*st.open) * k;
-      f1.setAttribute('d', `M${16*k} ${-8*k} L${44*k} ${-o}`); f2.setAttribute('d', `M${16*k} ${8*k} L${44*k} ${o}`);
-      [[j0,S],[j0d,S],[j1,e],[j2,w]].forEach(([c,p]) => { c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); });
-    }
-
-    /* letters: geometry in svg coordinates (svg top-left = hero top-left) */
-    const L = letters;
-    const homeCenter = o => { const el = o.el, pr = el.offsetParent.getBoundingClientRect(), hr = hero.getBoundingClientRect();
-      return {x: pr.left - hr.left + el.offsetLeft + el.offsetWidth/2, y: pr.top - hr.top + el.offsetTop + el.offsetHeight/2, w: el.offsetWidth, h: el.offsetHeight}; };
-    const usedSlots = () => L.filter(o => o.slot !== undefined && o.slot !== null).map(o => o.slot);
-    const freeSlot = () => { const u = usedSlots(); let i = 0; while (u.includes(i)) i++; return i; };
-    function slotCenter(o, i) {
-      const hc = homeCenter(o), sw = Math.max(...L.map(x => x.el.offsetWidth)) * SMALL + 10*k;
-      const x0 = mob ? 20 + sw/2 : W * 0.5;
-      return {x: x0 + i * sw, y: H - hc.h * SMALL / 2};
-    }
-    function place(o) {           // apply transform for a carried or parked letter
-      const hc = homeCenter(o); let c;
-      if (o.carried) { const t = tipOf(st); c = {x: t.x + o.off.x * o.s, y: t.y + o.off.y * o.s}; }
-      else if (o.slot !== null && o.slot !== undefined) c = slotCenter(o, o.slot);
-      else { o.el.style.transform = ''; return; }
-      o.el.style.transform = `translate(${c.x - hc.x}px, ${c.y - hc.y}px) scale(${o.s})`;
-    }
-
-    /* task queue */
-    const queue = []; let task = null;
-    function pickSteps(o) {
-      let grabTip;
-      return [
-        () => { const c = o.slot !== null && o.slot !== undefined ? slotCenter(o, o.slot) : homeCenter(o), h = homeCenter(o).h * (o.s || 1);
-                grabTip = {x: c.x, y: c.y - h * 0.15}; return {move: [grabTip.x, grabTip.y - G - 50*k, Math.PI/2, grabTip.x + 0.18*(L1+L2)]}; },
-        () => ({move: [grabTip.x, grabTip.y - G, Math.PI/2]}),
-        () => ({grip: 0}),
-        () => { const t = tipOf(st), hc = homeCenter(o), c = (o.slot !== null && o.slot !== undefined) ? slotCenter(o, o.slot) : hc;
-                o.off = {x: (c.x - t.x) / o.s, y: (c.y - t.y) / o.s}; o.carried = true; o.dest = (o.slot !== null && o.slot !== undefined) ? 'home' : 'slot';
-                if (o.dest === 'slot') o.slot = freeSlot(); return {}; },
-        () => { const w = wristOf(st); return {move: [w.x, w.y - 70*k, Math.PI/2]}; },
-        () => { o.sT = o.dest === 'slot' ? SMALL : 1;
-                const c = o.dest === 'slot' ? slotCenter(o, o.slot) : homeCenter(o);
-                const tip = {x: c.x - o.off.x * o.sT, y: c.y - o.off.y * o.sT};
-                return {move: [tip.x, tip.y - G, Math.PI/2, tip.x + 0.18*(L1+L2)], letter: o}; },
-        () => { o.carried = false; o.s = o.sT; if (o.dest === 'home') { o.slot = null; o.state = 'home'; } else o.state = 'parked'; place(o); return {grip: 1}; },
-        () => { const w = wristOf(st); return {move: [w.x, w.y - 60*k, Math.PI/2]}; },
-      ];
-    }
-    function enqueue(o) { if (o.state === 'busy') return; o.state = 'busy'; o.s = o.s || 1; if (o.slot === undefined) o.slot = null; queue.push(pickSteps(o)); }
-    L.forEach(o => o.el.addEventListener('click', e => { if (reduce) return; e.stopPropagation(); enqueue(o); }));
-
-    let pointer = null, carriedLetter = null;
-    function runTask(now) {
-      if (!task) { if (!queue.length) return false; task = {steps: queue.shift(), i: 0, t0: 0, cur: null}; }
-      if (!task.cur) { task.cur = task.steps[task.i]() || {}; task.t0 = now;
-        if (task.cur.move) { const [x, y, g, bx] = task.cur.move; aimAt(x, y, g, bx); }
-        if (task.cur.grip !== undefined) tg.open = task.cur.grip;
-        carriedLetter = task.cur.letter || carriedLetter; }
-      const el = now - task.t0, c = task.cur;
-      let done = true;
-      if (c.move) done = (Math.abs(lerpA(st.q1, tg.q1, 1) - st.q1) + Math.abs(lerpA(st.q2, tg.q2, 1) - st.q2) + Math.abs(lerpA(st.g, tg.g, 1) - st.g) < 0.03 && Math.abs(st.bx - tg.bx) < 2) || el > 2000;
-      if (c.grip !== undefined) done = el > 300;
-      if (done) { task.i++; task.cur = null; if (task.i >= task.steps.length) { task = null; carriedLetter = null; } }
-      return true;
-    }
-
-    let run = false, visible = true, detour = 0;
-    function loop(now) {
-      const busy = runTask(now);
-      if (!busy) {
-        tg.bx += (home - tg.bx) * 0.05;
-        readObstacles();
-        if (pointer) aimSafe(Math.min(Math.max(pointer.x, 10), W - 10), pointer.y);
-        else aimSafe(tg.bx - L1*0.55 + Math.sin(now/1600)*L1*0.35, H - L1*(mob ? 0.8 : 1.25) + Math.cos(now/1100)*L1*0.2);
-      }
-      const f = 0.12, prev = {bx: st.bx, q1: st.q1, q2: st.q2, g: st.g};
-      if (!busy && detour > 0) { detour--; const fp = foldPose(tg.bx); tg.q1 = fp.q1; tg.q2 = fp.q2; tg.g = fp.g; }
-      st.bx += (tg.bx - st.bx) * 0.08; st.q1 = lerpA(st.q1, tg.q1, f); st.q2 = lerpA(st.q2, tg.q2, f); st.g = lerpA(st.g, tg.g, f);
-      // the straight path between two clear poses can still sweep across text: if this step would touch it, back off and fold first
-      if (!busy && !clearPose(st) && clearPose(prev)) {
-        Object.assign(st, prev); detour = 24;
-        const fp = foldPose(st.bx);
-        st.q1 = lerpA(st.q1, fp.q1, f); st.q2 = lerpA(st.q2, fp.q2, f); st.g = lerpA(st.g, fp.g, f);
-        if (!clearPose(st)) Object.assign(st, prev);
-      }
-      st.open += (tg.open - st.open) * 0.25;
-      L.forEach(o => { if (o.carried && o.sT !== undefined) o.s += (o.sT - o.s) * 0.08; if (o.state !== 'home' || o.el.style.transform) place(o); });
-      draw();
-      if (visible || busy) requestAnimationFrame(loop); else run = false;
-    }
-
-    const toLocal = (cx, cy) => { const r = svg.getBoundingClientRect(); return {x: cx - r.left, y: cy - r.top}; };
-    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') pointer = toLocal(e.clientX, e.clientY); });
-    hero.addEventListener('pointerleave', () => { pointer = null; });
-    hero.addEventListener('touchmove', e => { const t = e.touches[0]; pointer = toLocal(t.clientX, t.clientY); }, {passive:true});
-    hero.addEventListener('touchend', () => { pointer = null; });
-    addEventListener('pointerdown', () => { if (!task) { tg.open = 0; setTimeout(() => { if (!task) tg.open = 1; }, 260); } });
-    addEventListener('resize', () => { layout(); });
-    new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !run && !reduce) { run = true; requestAnimationFrame(loop); } }).observe(hero);
-
-    layout(); readObstacles(); aimSafe(home - L1*0.6, H - L1*1.2); Object.assign(st, {q1: tg.q1, q2: tg.q2, g: tg.g}); draw();
-    if (document.fonts) document.fonts.ready.then(layout);
-    if (!reduce) { run = true; requestAnimationFrame(loop); }
-  })();
 
   /* ---------- count-up ---------- */
   if (!reduce) {
