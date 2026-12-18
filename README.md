@@ -1,17 +1,16 @@
 # Yan Wang · personal site
 
-Static site for GitHub Pages. No build step needed to publish: push these files to a repo named `<username>.github.io`.
+Static site for GitHub Pages: `index.html`, `style.css`, `main.js`. No build step; edit and push.
 
-## Before publishing
-1. GitHub username is already set to `boyntd`.
-2. Optional profile links: in `index.html`, fill the empty `href=""` for Google Scholar / ORCID / Semantic Scholar. Empty ones stay hidden.
-3. BibTeX for SAGE and PRISM: search `TODO` in `index.html` and complete author names.
-4. Visitor stats: sign up at goatcounter.com, put your code into the commented GoatCounter line in `<head>` and uncomment it.
-5. Project figures: drop `ramsd.png`, `sage.png`, `prism.png`, `situ.png` into `images/`.
+## Files
+- `index.html` — content. English text is in the element, Chinese in its `data-zh` attribute.
+- `style.css` — layout and the two themes (light `#F7F6F2 / #151515 / #B72D1B`, dark `#0C0D0E / #F2F2EE / #C4F736`).
+- `main.js` — language and theme toggles, letter stretch, expandable rows, filters, copy, shortcuts.
+- `terrain_light.webp`, `terrain_dark.webp` — the procedural mountain point cloud for each theme.
+- `avatar.jpg`, `avatar@2x.jpg`, `cv.pdf`, `og.png`, favicons.
 
-## Editing styles
-`style.css` is compiled from `src/input.css` with Tailwind CSS v4. If you add new Tailwind classes to `index.html`, rebuild:
-
-    npx @tailwindcss/cli -i src/input.css -o style.css --minify
-
-Text-only edits to `index.html` don't need a rebuild.
+## To fill in
+- BibTeX for SAGE and PRISM: full author names (see the `bib-sage` / `bib-prism` blocks near the end of `index.html`).
+- Google Scholar link: uncomment the `Scholar` line in the hero and add your profile URL.
+- Visitor stats: put your GoatCounter code into the commented line in `<head>` and uncomment it.
+- RAM-SD diagram: agent names A / B / C are placeholders; check against the paper.
