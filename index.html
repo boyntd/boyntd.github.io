@@ -423,7 +423,7 @@
 
   /* ---------- language ---------- */
   let lang = 'en';
-  try { lang = localStorage.getItem('lang') || (navigator.language.startsWith('zh') ? 'zh' : 'en'); } catch (e) {}
+  try { lang = localStorage.getItem('lang') === 'zh' ? 'zh' : 'en'; } catch (e) {}   // English by default; Chinese only after the visitor picks it
   const i18n = document.querySelectorAll('[data-zh]');
   i18n.forEach(el => el.dataset.en = el.innerHTML);
   const T = (en, zh) => lang === 'zh' ? zh : en;
