@@ -3,7 +3,7 @@
 Static site for GitHub Pages. No build step needed to publish: push these files to a repo named `<username>.github.io`.
 
 ## Before publishing
-1. GitHub username is already set to `realwooha`.
+1. GitHub username is already set to `boyntd`.
 2. Optional profile links: in `index.html`, fill the empty `href=""` for Google Scholar / ORCID / Semantic Scholar. Empty ones stay hidden.
 3. BibTeX for SAGE and PRISM: search `TODO` in `index.html` and complete author names.
 4. Visitor stats: sign up at goatcounter.com, put your code into the commented GoatCounter line in `<head>` and uncomment it.
